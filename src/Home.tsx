@@ -16,7 +16,7 @@ import {
 import { Examples, Install } from "./Samples";
 const repo = "https://github.com/lucid-softworks/lumen";
 const links = [
-  ["Docs", repo + "#readme"],
+  ["Docs", "/docs"],
   ["Examples", "#examples"],
   ["Playground", "https://lucid-softworks.github.io/lumen/"],
   ["Releases", repo + "/releases"],
@@ -38,10 +38,14 @@ const features = [
     text: "Use familiar APIs like fetch, URL and Response directly in your scripts.",
   },
 ];
-function Theme() {
-  const system = window.matchMedia("(prefers-color-scheme: dark)");
+export function Theme() {
+  const system = globalThis.window?.matchMedia("(prefers-color-scheme: dark)");
   const [dark, setDark] = useState(() =>
-    localStorage.theme ? localStorage.theme === "dark" : system.matches,
+    import.meta.env.SSR
+      ? false
+      : localStorage.theme
+        ? localStorage.theme === "dark"
+        : system.matches,
   );
   useEffect(() => {
     document.documentElement.toggleAttribute("data-dark", dark);
@@ -64,7 +68,7 @@ function Theme() {
     </button>
   );
 }
-function Logo() {
+export function Logo() {
   return (
     <a href="/" {...stylex.props(s.logo)}>
       <img width="36" height="36" alt="" src="/sun.svg" />
@@ -137,11 +141,11 @@ export function Home() {
             </p>
             <Install />
             <div {...stylex.props(s.actions)}>
-              <a href="#examples" {...stylex.props(s.btn, s.primary)}>
+              <a href="/docs/quickstart" {...stylex.props(s.btn, s.primary)}>
                 <Terminal size={18} />
                 Quickstart
               </a>
-              <a {...stylex.props(s.btn)} href={repo + "#readme"}>
+              <a {...stylex.props(s.btn)} href="/docs">
                 <BookOpen size={18} />
                 Read the docs
               </a>

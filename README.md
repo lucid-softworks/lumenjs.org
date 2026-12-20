@@ -41,3 +41,9 @@ Connect the [GitHub repository](https://github.com/lucid-softworks/lumenjs.org) 
 The build command installs from the frozen lockfile, runs lint, formatting and unit tests, then compiles the site. GitHub Actions runs browser tests on pull requests. Add `lumenjs.org` as the Pages custom domain and point the proxied apex CNAME at the assigned Pages subdomain.
 
 Only static files are published. Pages consumes [the headers file](public/_headers) and [redirects file](public/_redirects) to serve the installer as plain text and redirect `/install` to `/install.sh`. No Workers, Pages Functions or GitHub deployment secrets are required.
+
+## Documentation
+
+Edit the Markdown articles in [src/docs](src/docs). Register new topics in [catalog.ts](src/docs/catalog.ts) with a unique slug matching their filename. Use plain text for level-two headings so each section has a stable anchor. The catalog drives navigation, local search and static rendering.
+
+`pnpm build` produces `dist/docs.html` and one HTML file per topic in `dist/docs/`. Cloudflare Pages serves them at extensionless paths. Run `pnpm preview` to check the production output locally.

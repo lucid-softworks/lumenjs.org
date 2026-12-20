@@ -5,10 +5,12 @@ import hljs from "highlight.js/lib/core";
 import javascript from "highlight.js/lib/languages/javascript";
 import bash from "highlight.js/lib/languages/bash";
 import powershell from "highlight.js/lib/languages/powershell";
+import rust from "highlight.js/lib/languages/rust";
 
 hljs.registerLanguage("javascript", javascript);
 hljs.registerLanguage("bash", bash);
 hljs.registerLanguage("powershell", powershell);
+hljs.registerLanguage("rust", rust);
 
 const samples = [
   [
@@ -32,12 +34,12 @@ setTimeout(() => console.log("Timer fired"), 100);
 queueMicrotask(() => console.log("Microtask ran"));`,
   ],
 ];
-function Snippet({
+export function Snippet({
   code,
   language = "javascript",
 }: {
   code: string;
-  language?: "javascript" | "bash" | "powershell";
+  language?: "javascript" | "bash" | "powershell" | "rust";
 }) {
   const [status, setStatus] = useState("");
   useEffect(() => {

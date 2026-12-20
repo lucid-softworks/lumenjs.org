@@ -1,0 +1,61 @@
+:root {
+  --docAccent: light-dark(#b33b08, #ff9867);
+}
+.prose {
+  line-height: 1.78;
+  letter-spacing: -0.008em;
+  overflow-wrap: anywhere;
+}
+.prose p,
+.prose ul {
+  margin: 16px 0;
+}
+.prose > p:first-child {
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.65;
+  color: var(--muted);
+  letter-spacing: -0.02em;
+}
+.prose h2 {
+  scroll-margin-top: 98px;
+  font-weight: 650;
+  font-size: 26px;
+  letter-spacing: -0.04em;
+  line-height: 1.28;
+  margin: 38px 0 14px;
+}
+.prose h2 a:hover::after {
+  content: " #";
+  color: var(--docAccent);
+}
+.prose :is(p, li) a {
+  color: var(--docAccent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.prose :is(p, li) a:hover {
+  color: var(--ink);
+}
+.prose :is(p, li) code {
+  font-size: 0.88em;
+  background: var(--soft);
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+.prose ul {
+  padding-left: 24px;
+}
+.prose li {
+  margin-block: 10px;
+}
+.prose li::marker {
+  color: var(--accent);
+}
+dialog::backdrop {
+  background: #160f0980;
+  backdrop-filter: blur(3px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
