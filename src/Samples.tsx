@@ -119,7 +119,10 @@ export function Examples() {
   );
 }
 export function Install() {
-  const [windows, setWindows] = useState(navigator.userAgent.includes("Windows"));
+  const [windows, setWindows] = useState(false);
+  useEffect(() => {
+    setWindows(navigator.userAgent.includes("Windows"));
+  }, []);
   const script = "/install.sh";
   return (
     <section id="install" aria-label="Install Lumen" {...stylex.props(s.install)}>

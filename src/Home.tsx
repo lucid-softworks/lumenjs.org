@@ -39,18 +39,19 @@ const features = [
   },
 ];
 export function Theme() {
-  const system = window.matchMedia("(prefers-color-scheme: dark)");
-  const [dark, setDark] = useState(() =>
-    localStorage.theme ? localStorage.theme === "dark" : system.matches,
-  );
+  const [dark, setDark] = useState(false);
   useEffect(() => {
-    document.documentElement.toggleAttribute("data-dark", dark);
+    const system = window.matchMedia("(prefers-color-scheme: dark)");
     function sync() {
-      if (!localStorage.theme) setDark(system.matches);
+      setDark(localStorage.theme ? localStorage.theme === "dark" : system.matches);
     }
+    sync();
     system.addEventListener("change", sync);
     return () => system.removeEventListener("change", sync);
-  }, [dark, system]);
+  }, []);
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-dark", dark);
+  }, [dark]);
   return (
     <button
       {...stylex.props(s.icon)}

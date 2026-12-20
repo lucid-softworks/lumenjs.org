@@ -1,3 +1,4 @@
+import { useParams } from "@tanstack/react-router";
 import * as stylex from "@stylexjs/stylex";
 import { useState, useEffect, useRef, Children, isValidElement, Fragment } from "react";
 import Markdown from "react-markdown";
@@ -16,7 +17,6 @@ import { Logo, Theme } from "../Home";
 import { Snippet } from "../Samples";
 import { pages, anchor, type Page } from "./catalog";
 import { s } from "./styles";
-import "./prose.css";
 
 function SearchDocs() {
   const ref = useRef<HTMLDialogElement>(null);
@@ -195,7 +195,8 @@ function Article({ page }: { page: Page }) {
     </main>
   );
 }
-export function Docs({ slug = "overview" }: { slug?: string }) {
+export function Docs() {
+  const { slug = "overview" } = useParams({ strict: false }) as { slug?: string };
   const page = pages.find((p) => p.slug === slug);
   const [open, setOpen] = useState(false);
   useEffect(() => {

@@ -46,4 +46,6 @@ Only static files are published. Pages consumes [the headers file](public/_heade
 
 Edit the Markdown articles in [src/docs](src/docs). Register new topics in [catalog.ts](src/docs/catalog.ts) with a unique slug matching their filename. Use plain text for level-two headings so each section has a stable anchor. The catalog drives navigation and local search.
 
-Vite bundles the Markdown with the React app. Run `pnpm dev` and open `/docs` to edit guides, or use `pnpm build` and `pnpm preview` to check production routes.
+Vite prerenders the homepage and all catalog entries as HTML through `vite-prerender-plugin`. React hydrates the pages in the browser. Use `pnpm dev` while editing and `pnpm build` followed by `pnpm preview` to inspect the generated HTML and social metadata.
+
+Add a 1200 × 630 PNG in `public/og/` for every new slug. The first paragraph of each guide supplies its social description. The browser tests check the content, metadata and image dimensions without JavaScript.
