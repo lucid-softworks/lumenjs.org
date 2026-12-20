@@ -26,4 +26,18 @@ When updating the installer, compare it with [Lumen's source](https://github.com
 
 ## Cloudflare Pages
 
-Use `main` for production and publish only `dist/`. Run `pnpm install --frozen-lockfile` and `pnpm build` with the versions in [mise.toml](./mise.toml). The site uses static Pages hosting without Workers or Pages Functions. Pages consumes [the headers file](public/_headers) and [redirects file](public/_redirects) to serve the installer as plain text and redirect `/install` to `/install.sh`.
+Connect the [GitHub repository](https://github.com/lucid-softworks/lumenjs.org) through Cloudflare Pages Git integration. Enable automatic production deployments for `main`. A merge or push to `main` triggers a build. Disable preview deployments to keep branch builds in GitHub Actions.
+
+| Pages setting             | Value                  |
+| ------------------------- | ---------------------- |
+| Production branch         | `main`                 |
+| Build command             | `pnpm run build:pages` |
+| Build output              | `dist`                 |
+| Root                      | Repository root        |
+| `NODE_VERSION`            | `24.22.3`              |
+| `PNPM_VERSION`            | `12.18.0`              |
+| `SKIP_DEPENDENCY_INSTALL` | `true`                 |
+
+The build command installs from the frozen lockfile, runs lint, formatting and unit tests, then compiles the site. GitHub Actions runs browser tests on pull requests. Add `lumenjs.org` as the Pages custom domain and point the proxied apex CNAME at the assigned Pages subdomain.
+
+Only static files are published. Pages consumes [the headers file](public/_headers) and [redirects file](public/_redirects) to serve the installer as plain text and redirect `/install` to `/install.sh`. No Workers, Pages Functions or GitHub deployment secrets are required.
