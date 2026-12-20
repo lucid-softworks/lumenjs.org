@@ -61,8 +61,8 @@ test("React hydrates the homepage and a guide without errors", async ({ page }) 
   for (const path of ["/", "/docs/http"]) {
     await page.goto(path);
     await page.getByRole("button", { name: /Use (dark|light) theme/ }).click();
-    if (path === "/") await expect(page.locator("html")).toHaveAttribute("data-dark", "");
-    else await expect(page.locator("html")).not.toHaveAttribute("data-dark");
+    if (path === "/") await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    else await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   }
   expect(errors).toEqual([]);
 });
