@@ -1,0 +1,39 @@
+{
+  "name": "lumenjs.org",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "test": "vitest run",
+    "check": "oxlint && oxfmt --check",
+    "preview": "vite preview",
+    "build:pages": "pnpm install --frozen-lockfile && pnpm check && pnpm test && pnpm build"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@stylexjs/stylex": "^0.19.2",
+    "@tanstack/react-router": "^1.171.0",
+    "highlight.js": "^11.13.0",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@stylexjs/unplugin": "^0.19.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.3.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@12.18.0"
+}
