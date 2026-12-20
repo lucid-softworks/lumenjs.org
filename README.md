@@ -44,6 +44,6 @@ Only static files are published. Pages consumes [the headers file](public/_heade
 
 ## Documentation
 
-Edit the Markdown articles in [src/docs](src/docs). Register new topics in [catalog.ts](src/docs/catalog.ts) with a unique slug matching their filename. Use plain text for level-two headings so each section has a stable anchor. The catalog drives navigation, local search and static rendering.
+Edit the Markdown articles in [src/docs](src/docs). Register new topics in [catalog.ts](src/docs/catalog.ts) with a unique slug matching their filename. Use plain text for level-two headings so each section has a stable anchor. The catalog drives navigation and local search.
 
-`pnpm build` produces `dist/docs.html` and one HTML file per topic in `dist/docs/`. Cloudflare Pages serves them at extensionless paths. Run `pnpm preview` to check the production output locally.
+Vite bundles the Markdown with the React app. Run `pnpm dev` and open `/docs` to edit guides, or use `pnpm build` and `pnpm preview` to check production routes.

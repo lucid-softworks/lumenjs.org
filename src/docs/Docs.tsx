@@ -16,6 +16,7 @@ import { Logo, Theme } from "../Home";
 import { Snippet } from "../Samples";
 import { pages, anchor, type Page } from "./catalog";
 import { s } from "./styles";
+import "./prose.css";
 
 function SearchDocs() {
   const ref = useRef<HTMLDialogElement>(null);

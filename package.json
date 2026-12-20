@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && node scripts/render-docs.mjs",
+    "build": "tsc && vite build",
     "test": "vitest run",
     "check": "oxlint && oxfmt --check",
     "preview": "vite preview",

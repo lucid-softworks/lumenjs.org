@@ -39,13 +39,9 @@ const features = [
   },
 ];
 export function Theme() {
-  const system = globalThis.window?.matchMedia("(prefers-color-scheme: dark)");
+  const system = window.matchMedia("(prefers-color-scheme: dark)");
   const [dark, setDark] = useState(() =>
-    import.meta.env.SSR
-      ? false
-      : localStorage.theme
-        ? localStorage.theme === "dark"
-        : system.matches,
+    localStorage.theme ? localStorage.theme === "dark" : system.matches,
   );
   useEffect(() => {
     document.documentElement.toggleAttribute("data-dark", dark);

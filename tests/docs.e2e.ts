@@ -1,10 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-test("all docs routes serve the article as static HTML, with valid internal links", async ({
-  browser,
-}) => {
-  const page = await browser.newPage({ javaScriptEnabled: false });
+test("all docs routes load directly with valid internal links", async ({ page }) => {
   await page.goto("/docs");
+  await expect(page.locator("#chapters a")).toHaveCount(13);
   const routes = await page
     .locator("#chapters a")
     .evaluateAll((links) => links.map((a) => a.getAttribute("href")!));
@@ -26,7 +24,6 @@ test("all docs routes serve the article as static HTML, with valid internal link
         .evaluateAll((links) => links.every((a) => document.getElementById(a.hash.slice(1)))),
     ).toBe(true);
   }
-  await page.close();
 });
 test("find, copy and navigate between guides", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
