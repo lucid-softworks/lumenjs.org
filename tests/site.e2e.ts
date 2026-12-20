@@ -16,9 +16,9 @@ for (const width of [375, 820, 1440]) {
     );
     await install.getByText("Windows").click();
     await expect(install).toContainText("standalone engine");
-    await page.getByLabel("Use dark theme").click();
+    await page.getByRole("button", { name: "Use dark theme" }).click();
     await page.reload();
-    await expect(page.getByLabel("Use light theme")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Use light theme" })).toBeVisible();
     if (width < 800) await page.getByLabel("Toggle navigation").click();
     await page.getByText("Examples", { exact: true }).click();
     await expect(page.locator("#examples .hljs-keyword").first()).toBeVisible();

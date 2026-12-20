@@ -60,6 +60,6 @@ test("browse guides on mobile in dark mode", async ({ page }) => {
   await page.locator("[aria-controls=chapters]").click();
   await page.getByLabel("Documentation", { exact: true }).getByText("Embedding in Rust").click();
   await expect(page.locator("h1")).toHaveText("Embedding in Rust");
-  await expect(page.locator("html")).toHaveAttribute("data-dark", "");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(16, 15, 18)");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
 });

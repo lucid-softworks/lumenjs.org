@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   ArrowUpRight,
   BookOpen,
@@ -39,29 +39,29 @@ const features = [
   },
 ];
 export function Theme() {
-  const [dark, setDark] = useState(false);
-  useEffect(() => {
-    const system = window.matchMedia("(prefers-color-scheme: dark)");
-    function sync() {
-      setDark(localStorage.theme ? localStorage.theme === "dark" : system.matches);
+  function toggleTheme() {
+    const root = document.documentElement;
+    const dark = root.dataset.theme
+      ? root.dataset.theme === "dark"
+      : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const theme = dark ? "light" : "dark";
+    root.dataset.theme = theme;
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // Keep the new theme for this page if persistence is unavailable.
     }
-    sync();
-    system.addEventListener("change", sync);
-    return () => system.removeEventListener("change", sync);
-  }, []);
-  useEffect(() => {
-    document.documentElement.toggleAttribute("data-dark", dark);
-  }, [dark]);
+  }
   return (
-    <button
-      {...stylex.props(s.icon)}
-      aria-label={dark ? "Use light theme" : "Use dark theme"}
-      onClick={() => {
-        localStorage.theme = dark ? "light" : "dark";
-        setDark(!dark);
-      }}
-    >
-      {dark ? <Sun size={20} /> : <Moon size={20} />}
+    <button {...stylex.props(s.icon)} onClick={toggleTheme}>
+      <span {...stylex.props(s.sun)}>
+        <Sun aria-hidden="true" size={20} />
+        <span {...stylex.props(s.srOnly)}>Use light theme</span>
+      </span>
+      <span {...stylex.props(s.moon)}>
+        <Moon aria-hidden="true" size={20} />
+        <span {...stylex.props(s.srOnly)}>Use dark theme</span>
+      </span>
     </button>
   );
 }
@@ -198,6 +198,9 @@ const s = stylex.create({
     fontWeight: 730,
   },
   row: { display: "flex", alignItems: "center" },
+  sun: { display: "var(--show-sun)", lineHeight: 0 },
+  moon: { display: "var(--show-moon)", lineHeight: 0 },
+  srOnly: { position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)" },
   icon: { display: "grid", placeItems: "center", width: 44, height: 44 },
   divider: { height: 20, width: 1, backgroundColor: "var(--border)", marginInline: 6 },
   menu: { display: { default: "grid", [wide]: "none" } },
