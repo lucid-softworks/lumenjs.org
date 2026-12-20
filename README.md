@@ -41,3 +41,11 @@ Connect the [GitHub repository](https://github.com/lucid-softworks/lumenjs.org) 
 The build command installs from the frozen lockfile, runs lint, formatting and unit tests, then compiles the site. GitHub Actions runs browser tests on pull requests. Add `lumenjs.org` as the Pages custom domain and point the proxied apex CNAME at the assigned Pages subdomain.
 
 Only static files are published. Pages consumes [the headers file](public/_headers) and [redirects file](public/_redirects) to serve the installer as plain text and redirect `/install` to `/install.sh`. No Workers, Pages Functions or GitHub deployment secrets are required.
+
+## Documentation
+
+Edit the Markdown articles in [src/docs](src/docs). Register new topics in [catalog.ts](src/docs/catalog.ts) with a unique slug matching their filename. Use plain text for level-two headings so each section has a stable anchor. The catalog drives navigation and local search.
+
+Vite prerenders the homepage and all catalog entries as HTML through `vite-prerender-plugin`. React hydrates the pages in the browser. Use `pnpm dev` while editing and `pnpm build` followed by `pnpm preview` to inspect the generated HTML and social metadata.
+
+Add a 1200 × 630 PNG in `public/og/` for every new slug. The first paragraph of each guide supplies its social description. The browser tests check the content, metadata and image dimensions without JavaScript.
