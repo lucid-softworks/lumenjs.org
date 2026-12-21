@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test.describe("Prerendered pages", () => {
   test.use({ javaScriptEnabled: false });
-  test("homepage and every guide have content and a distinct social card without JS", async ({
+  test("all public pages have content and a distinct social card without JS", async ({
     page,
     request,
   }) => {
@@ -11,6 +11,12 @@ test.describe("Prerendered pages", () => {
       .locator("#chapters a")
       .evaluateAll((items) => items.map((item) => item.getAttribute("href")!));
     expect(links).toHaveLength(13);
+    await page.goto("/blog");
+    const articles = await page
+      .locator("article h2 a")
+      .evaluateAll((items) => items.map((item) => item.getAttribute("href")!));
+    expect(articles.length).toBeGreaterThanOrEqual(3);
+    links.push("/blog", ...articles);
     const images = new Set<string>();
     const titles = new Set<string>();
     const descriptions = new Set<string>();
@@ -18,7 +24,7 @@ test.describe("Prerendered pages", () => {
       const response = await page.goto(path);
       expect(response?.status()).toBe(200);
       await expect(page.locator("main h1")).toBeVisible();
-      await expect(page.locator("main pre").first()).toBeVisible();
+      if (path !== "/blog") await expect(page.locator("main pre").first()).toBeVisible();
       const meta = async (key: string) => {
         const element = page.locator(`meta[property="${key}"],meta[name="${key}"]`);
         await expect(element).toHaveCount(1);

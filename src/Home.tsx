@@ -17,7 +17,8 @@ import { Examples, Install } from "./Samples";
 const repo = "https://github.com/lucid-softworks/lumen";
 const links = [
   ["Docs", "/docs"],
-  ["Examples", "#examples"],
+  ["Blog", "/blog"],
+  ["Examples", "/#examples"],
   ["Playground", "https://lucid-softworks.github.io/lumen/"],
   ["Releases", repo + "/releases"],
 ];
@@ -73,7 +74,7 @@ export function Logo() {
     </a>
   );
 }
-function Header() {
+export function Header() {
   const [open, setOpen] = useState(false);
   return (
     <header

@@ -2,10 +2,15 @@ import type { Page } from "./docs/catalog";
 
 export const origin = "https://lumenjs.org";
 
-export function socialHead(page?: Page) {
+export function socialHead(page?: Pick<Page, "href" | "slug" | "text" | "title">) {
   const url = origin + (page?.href ?? "/");
   const title = page
-    ? page.title + " · Lumen Docs"
+    ? page.title +
+      (page.href === "/blog"
+        ? " · Lumen"
+        : page.href.startsWith("/blog/")
+          ? " · Lumen Blog"
+          : " · Lumen Docs")
     : "Lumen — JavaScript engine and runtime in Rust";
   const description = page
     ? page.text
@@ -15,7 +20,7 @@ export function socialHead(page?: Page) {
     : "Install Lumen, an open-source JavaScript engine and runtime written in Rust. Explore its native JIT, web APIs and standalone CLI.";
   const image = origin + "/og/" + (page?.slug ?? "home") + ".png";
   const properties = {
-    "og:type": page ? "article" : "website",
+    "og:type": page && page.href !== "/blog" ? "article" : "website",
     "og:site_name": "Lumen",
     "og:url": url,
     "og:title": title,

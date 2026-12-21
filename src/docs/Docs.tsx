@@ -1,7 +1,7 @@
 import { useParams } from "@tanstack/react-router";
 import * as stylex from "@stylexjs/stylex";
-import { useState, useEffect, useRef, Children, isValidElement, Fragment } from "react";
-import Markdown from "react-markdown";
+import { useState, useEffect, useRef, Fragment } from "react";
+import { Prose } from "./Prose";
 import {
   ArrowLeft,
   ArrowRight,
@@ -14,7 +14,6 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { Logo, Theme } from "../Home";
-import { Snippet } from "../Samples";
 import { pages, anchor, type Page } from "./catalog";
 import { s } from "./styles";
 
@@ -152,32 +151,7 @@ function Article({ page }: { page: Page }) {
       <div {...stylex.props(s.breadcrumb)}>{page.group}</div>
       <h1 {...stylex.props(s.title)}>{page.title}</h1>
       {index === 0 && <div aria-hidden="true" {...stylex.props(s.art)} />}
-      <div className="prose">
-        <Markdown
-          components={{
-            h2: ({ children }) => (
-              <h2 id={anchor(String(children))}>
-                <a href={"#" + anchor(String(children))}>{children}</a>
-              </h2>
-            ),
-            pre: ({ children }) => {
-              const child = Children.only(children);
-              if (!isValidElement<{ className: string; children: string }>(child))
-                return <pre>{children}</pre>;
-              const lang = child.props.className?.replace("language-", "");
-              const language =
-                lang === "bash" || lang === "rust" || lang === "powershell" ? lang : "javascript";
-              return (
-                <div {...stylex.props(s.block)}>
-                  <Snippet language={language} code={child.props.children.replace(/\n$/, "")} />
-                </div>
-              );
-            },
-          }}
-        >
-          {page.text}
-        </Markdown>
-      </div>
+      <Prose text={page.text} />
       <nav aria-label="Adjacent pages" {...stylex.props(s.pager)}>
         {prev && (
           <a href={prev.href} {...stylex.props(s.pageLink)}>
@@ -214,6 +188,9 @@ export function Docs() {
           </div>
           <SearchDocs />
           <div {...stylex.props(s.tools)}>
+            <a {...stylex.props(s.external)} href="/blog">
+              Blog
+            </a>
             <a {...stylex.props(s.external)} href="https://github.com/lucid-softworks/lumen">
               GitHub <ArrowUpRight size={15} />
             </a>

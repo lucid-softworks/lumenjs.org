@@ -49,3 +49,7 @@ Edit the Markdown articles in [src/docs](src/docs). Register new topics in [cata
 Vite prerenders the homepage and all catalog entries as HTML through `vite-prerender-plugin`. React hydrates the pages in the browser. Use `pnpm dev` while editing and `pnpm build` followed by `pnpm preview` to inspect the generated HTML and social metadata.
 
 Add a 1200 × 630 PNG in `public/og/` for every new slug. The first paragraph of each guide supplies its social description. The browser tests check the content, metadata and image dimensions without JavaScript.
+
+## Blog
+
+Write each post in Markdown under [src/blog](src/blog) and register it in [the blog catalog](src/blog/catalog.ts) in display order. Use a plain-text opening paragraph for the index and social description, and start sections at level two. Add a 1200 × 630 PNG to `public/og/` using the same slug. Slugs must be unique across posts and guides because they share that image directory.
