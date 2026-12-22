@@ -26,7 +26,10 @@ const home = createRoute({ getParentRoute: () => root, path: "/", component: Hom
 const Docs = lazyRouteComponent(() => import("./docs/Docs"), "Docs");
 const docs = createRoute({ getParentRoute: () => root, path: "/docs", component: Docs });
 const topic = createRoute({ getParentRoute: () => root, path: "/docs/$slug", component: Docs });
-const routeTree = root.addChildren([home, docs, topic]);
+const Blog = lazyRouteComponent(() => import("./blog/Blog"), "Blog");
+const blogIndex = createRoute({ getParentRoute: () => root, path: "/blog", component: Blog });
+const post = createRoute({ getParentRoute: () => root, path: "/blog/$slug", component: Blog });
+const routeTree = root.addChildren([home, docs, topic, blogIndex, post]);
 async function app(url?: string) {
   const router = createRouter({
     routeTree,
@@ -40,10 +43,12 @@ async function app(url?: string) {
 export async function prerender({ url }: PrerenderArguments) {
   const { renderToString } = await import("react-dom/server.edge");
   const { pages } = await import("./docs/catalog");
-  const page = pages.find((item) => item.href === url);
+  const { blog, posts } = await import("./blog/catalog");
+  const allPages = [...pages, blog, ...posts];
+  const page = allPages.find((item) => item.href === url);
   return {
     html: renderToString(await app(url)),
-    links: url === "/" ? new Set(pages.map((item) => item.href)) : undefined,
+    links: url === "/" ? new Set(allPages.map((item) => item.href)) : undefined,
     head: socialHead(page),
   };
 }

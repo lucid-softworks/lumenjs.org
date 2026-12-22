@@ -1,3 +1,4 @@
+import { sectionTitles } from "../headings";
 import {
   Sun,
   Download,
@@ -23,7 +24,7 @@ const sources = import.meta.glob<string>("./*.md", {
 function page(group: string, slug: string, title: string, icon: LucideIcon) {
   const text = sources["./" + slug + ".md"];
   if (!text) throw new Error("Missing docs for " + slug);
-  const headings = Array.from(text.matchAll(/^## (.+)$/gm), (match) => match[1]);
+  const headings = sectionTitles(text);
   return {
     group,
     slug,
@@ -50,9 +51,3 @@ export const pages = [
   page("Engine & tooling", "embedding", "Embedding in Rust", Braces),
 ];
 export type Page = (typeof pages)[number];
-export function anchor(text: string) {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/-$/, "");
-}
