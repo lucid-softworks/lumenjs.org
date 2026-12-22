@@ -1,9 +1,9 @@
+import * as stylex from "@stylexjs/stylex";
 import { Children, isValidElement } from "react";
 import Markdown from "react-markdown";
-import * as stylex from "@stylexjs/stylex";
 import { Snippet } from "../Samples";
 import { anchor } from "../headings";
-import { s } from "./styles";
+
 export function Prose({ text }: { text: string }) {
   return (
     <div className="prose">
@@ -34,3 +34,14 @@ export function Prose({ text }: { text: string }) {
     </div>
   );
 }
+
+const s = stylex.create({
+  block: {
+    marginBlock: 18,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: "var(--border)",
+    borderRadius: 10,
+    overflow: "hidden",
+  },
+});
