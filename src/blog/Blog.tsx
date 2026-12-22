@@ -20,10 +20,19 @@ function Byline({ post }: { post: (typeof posts)[number] }) {
 export function Blog() {
   const { slug } = useParams({ strict: false }) as { slug?: string };
   const post = posts.find((item) => item.slug === slug);
+  const sections = post && (
+    <nav aria-label="Article sections">
+      {sectionTitles(post.text).map((title) => (
+        <a key={title} href={"#" + anchor(title)} {...stylex.props(s.section)}>
+          {title}
+        </a>
+      ))}
+    </nav>
+  );
   return (
     <>
       <Header />
-      <main {...stylex.props(s.blog)}>
+      <main {...stylex.props(s.blog, post && s.post)}>
         {!slug ? (
           <>
             <h1 {...stylex.props(s.title)}>{blog.title}</h1>
@@ -48,20 +57,20 @@ export function Blog() {
               <ArrowLeft size={17} /> All posts
             </a>
             {post ? (
-              <article {...stylex.props(s.article)}>
-                <Byline post={post} />
-                <h1 {...stylex.props(s.title)}>{post.title}</h1>
-                <details {...stylex.props(s.contents)}>
-                  <summary {...stylex.props(s.toggle)}>In this article</summary>
-                  <nav aria-label="Article sections">
-                    {sectionTitles(post.text).map((title) => (
-                      <a key={title} href={"#" + anchor(title)} {...stylex.props(s.section)}>
-                        {title}
-                      </a>
-                    ))}
-                  </nav>
-                </details>
-                <Prose text={post.text} />
+              <article {...stylex.props(s.article, s.reading)}>
+                <div {...stylex.props(s.body)}>
+                  <Byline post={post} />
+                  <h1 {...stylex.props(s.title)}>{post.title}</h1>
+                  <details {...stylex.props(s.contents)}>
+                    <summary {...stylex.props(s.toggle)}>In this article</summary>
+                    {sections}
+                  </details>
+                  <Prose text={post.text} />
+                </div>
+                <aside {...stylex.props(s.sidebar)}>
+                  <h2 {...stylex.props(s.label)}>In this article</h2>
+                  {sections}
+                </aside>
               </article>
             ) : (
               <h1 {...stylex.props(s.title)}>Post not found</h1>
@@ -73,7 +82,29 @@ export function Blog() {
   );
 }
 
+const desktop = "@media (min-width: 1200px)";
 const s = stylex.create({
+  post: { width: { default: "min(88%, 920px)", [desktop]: "min(90%, 1200px)" } },
+  reading: {
+    display: { default: "block", [desktop]: "grid" },
+    gridTemplateColumns: "minmax(0, 1fr) 240px",
+    columnGap: "clamp(48px, 5vw, 72px)",
+    alignItems: "start",
+  },
+  body: { minWidth: 0, fontSize: { default: 16, "@media (min-width: 900px)": 18 } },
+  sidebar: {
+    display: { default: "none", [desktop]: "block" },
+    position: "sticky",
+    top: 40,
+    maxHeight: "calc(100dvh - 80px)",
+    overflowY: "auto",
+    borderLeftWidth: 1,
+    borderLeftStyle: "solid",
+    borderLeftColor: "var(--border)",
+    paddingInline: 20,
+    fontSize: 14,
+  },
+  label: { fontSize: 15, fontWeight: 650, marginBottom: 8, color: "var(--docAccent)" },
   blog: {
     width: "min(88%, 720px)",
     margin: "clamp(36px, 6vw, 80px) auto 96px",
@@ -95,6 +126,7 @@ const s = stylex.create({
     imageRendering: "pixelated",
   },
   contents: {
+    display: { default: "block", [desktop]: "none" },
     marginBlock: 22,
     paddingInline: 16,
     borderRadius: 10,
