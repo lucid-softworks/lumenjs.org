@@ -21,7 +21,7 @@ test("read an engine post from the mobile menu and return to the blog", async ({
 test("jump to Deno support and follow the package manager link", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 760 });
   await page.goto("/blog/bun");
-  await page.getByText("In this article").click();
+  await page.locator("summary", { hasText: "In this article" }).click();
   await page
     .getByRole("navigation", { name: "Article sections" })
     .getByText("Where Deno fits")
@@ -30,4 +30,22 @@ test("jump to Deno support and follow the package manager link", async ({ page }
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   await page.getByRole("link", { name: "Lumen’s package manager", exact: true }).click();
   await expect(page.locator("h1")).toHaveText("Inside Lumen’s package manager");
+});
+
+test("desktop posts give prose and code more room alongside section links", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/blog/bun/");
+  const prose = page.locator(".prose");
+  const sections = page.getByRole("navigation", { name: "Article sections" });
+  await expect(sections).toBeVisible();
+  expect(await prose.evaluate((el) => el.clientWidth)).toBeGreaterThan(850);
+  expect(
+    await prose
+      .locator("pre")
+      .first()
+      .evaluate((el) => el.clientWidth),
+  ).toBeGreaterThan(800);
+  await sections.getByText("Where Deno fits").click();
+  await expect(page.locator("#where-deno-fits")).toBeInViewport();
+  await expect(sections).toBeInViewport();
 });
