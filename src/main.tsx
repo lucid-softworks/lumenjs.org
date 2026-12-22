@@ -13,7 +13,6 @@ import "@fontsource-variable/inter";
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "./base.css";
 import "./docs/prose.css";
-import "./blog/blog.css";
 import { Home } from "./Home";
 const root = createRootRoute({
   notFoundComponent: () => (

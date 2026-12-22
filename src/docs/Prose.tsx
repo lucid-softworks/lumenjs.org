@@ -2,7 +2,7 @@ import { Children, isValidElement } from "react";
 import Markdown from "react-markdown";
 import * as stylex from "@stylexjs/stylex";
 import { Snippet } from "../Samples";
-import { anchor } from "./catalog";
+import { anchor } from "../headings";
 import { s } from "./styles";
 export function Prose({ text }: { text: string }) {
   return (

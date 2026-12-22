@@ -14,7 +14,8 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { Logo, Theme } from "../Home";
-import { pages, anchor, type Page } from "./catalog";
+import { anchor } from "../headings";
+import { pages, type Page } from "./catalog";
 import { s } from "./styles";
 
 function SearchDocs() {

@@ -1,0 +1,67 @@
+import * as stylex from "@stylexjs/stylex";
+
+export const s = stylex.create({
+  blog: {
+    width: "min(88%, 720px)",
+    margin: "clamp(36px, 6vw, 80px) auto 96px",
+  },
+  title: {
+    fontSize: "clamp(36px, 5vw, 56px)",
+    lineHeight: 1.08,
+    letterSpacing: "-.055em",
+    textWrap: "balance",
+  },
+  summary: { marginTop: 12, fontSize: 17, color: "var(--muted)" },
+  landscape: {
+    marginTop: 30,
+    height: "clamp(100px, 18vw, 180px)",
+    borderRadius: 14,
+    backgroundImage: "var(--art)",
+    backgroundPosition: "right 53%",
+    backgroundSize: "cover",
+    imageRendering: "pixelated",
+  },
+  contents: {
+    marginBlock: 22,
+    paddingInline: 16,
+    borderRadius: 10,
+    backgroundColor: "var(--soft)",
+    fontSize: 15,
+  },
+  toggle: { cursor: "pointer", paddingBlock: 12, color: "var(--docAccent)", fontWeight: 600 },
+  section: {
+    display: "block",
+    paddingBlock: 8,
+    color: { default: "var(--ink)", ":hover": "var(--docAccent)" },
+  },
+  article: { paddingBlock: 32 },
+  divider: { borderTopWidth: 1, borderTopStyle: "solid", borderTopColor: "var(--border)" },
+  byline: {
+    display: "flex",
+    alignItems: "center",
+    gap: 14,
+    fontSize: 14,
+    color: "var(--muted)",
+    marginBottom: 12,
+  },
+  category: { color: "var(--docAccent)" },
+  back: {
+    display: "flex",
+    alignItems: "center",
+    width: "fit-content",
+    gap: 6,
+    fontSize: 14,
+    color: { default: "var(--muted)", ":hover": "var(--docAccent)" },
+    marginBottom: 12,
+  },
+  link: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: 16,
+    fontSize: "clamp(24px, 3vw, 30px)",
+    letterSpacing: "-.04em",
+    lineHeight: 1.2,
+  },
+  arrow: { flexShrink: 0, color: "var(--docAccent)" },
+});

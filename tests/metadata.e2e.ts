@@ -15,7 +15,7 @@ test.describe("Prerendered pages", () => {
     const articles = await page
       .locator("article h2 a")
       .evaluateAll((items) => items.map((item) => item.getAttribute("href")!));
-    expect(articles.length).toBeGreaterThanOrEqual(3);
+    expect(articles.length).toBeGreaterThanOrEqual(6);
     links.push("/blog", ...articles);
     const images = new Set<string>();
     const titles = new Set<string>();
@@ -47,7 +47,15 @@ test.describe("Prerendered pages", () => {
       expect(await meta("og:image:alt")).toBe(title);
       expect(await meta("og:image:width")).toBe("1200");
       expect(await meta("og:image:height")).toBe("630");
-      expect(image).toMatch(/^https:\/\/lumenjs\.org\/og\/[a-z]+\.png$/);
+      const card =
+        path === "/"
+          ? "/home"
+          : path === "/docs"
+            ? "/docs/overview"
+            : path === "/blog"
+              ? "/blog/index"
+              : path;
+      expect(image).toBe("https://lumenjs.org/og" + card + ".png");
       const asset = await request.get(new URL(image).pathname);
       expect(asset.headers()["content-type"]).toContain("image/png");
       const body = await asset.body();
