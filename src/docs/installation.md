@@ -24,7 +24,7 @@ On Windows x64, [review the PowerShell installer](/install.ps1) and run this com
 powershell -NoProfile -c "irm https://lumenjs.org/install.ps1 | iex"
 ```
 
-The installer adds `$HOME\.lumen\bin` to your user PATH. Restart your terminal and run `lumen --version`. For HTTPS and other TLS features, see [Windows OpenSSL setup](https://github.com/lucid-softworks/lumen/blob/main/docs/development.md).
+The installer adds `$HOME\.lumen\bin` to your user PATH. Restart your terminal and run `lumen --version`. The Windows bundle includes OpenSSL for HTTPS and other TLS features.
 
 ## Custom installs
 
