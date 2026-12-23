@@ -63,3 +63,16 @@ test("browse guides on mobile in dark mode", async ({ page }) => {
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(16, 15, 18)");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
 });
+
+test("copy version-specific install commands", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/docs/installation");
+  for (const command of [
+    'iex "& {$(irm https://lumenjs.org/install.ps1)} -Version 1.2.3"',
+    "curl -fsSL https://lumenjs.org/install.sh | LUMEN_RELEASE=v1.2.3 bash",
+  ]) {
+    const block = page.locator("#article pre").filter({ hasText: command });
+    await block.locator("..").getByRole("button").click();
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(command);
+  }
+});
