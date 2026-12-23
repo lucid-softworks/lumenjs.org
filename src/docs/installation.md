@@ -18,17 +18,17 @@ If the command is missing, try `~/.lumen/bin/lumen --version`. If that works, ad
 
 ## Windows
 
-The [Windows x64 download](https://github.com/lucid-softworks/lumen/releases/download/nightly/lumen-x86_64-pc-windows-msvc.exe) is the standalone engine. Run it from PowerShell in the same directory as your script.
+On Windows x64, [review the PowerShell installer](/install.ps1) and run this command in PowerShell or Command Prompt.
 
 ```powershell
-.\lumen-x86_64-pc-windows-msvc.exe example.js
+powershell -NoProfile -c "irm https://lumenjs.org/install.ps1 | iex"
 ```
 
-The engine does not include the runtime’s web server, Node modules or event loop. For a Rust application, see [embedding](/docs/embedding).
+The installer adds `$HOME\.lumen\bin` to your user PATH. Restart your terminal and run `lumen --version`. For HTTPS and other TLS features, see [Windows OpenSSL setup](https://github.com/lucid-softworks/lumen/blob/main/docs/development.md).
 
 ## Custom installs
 
-Set `LUMEN_INSTALL` on the Bash process to change the install prefix. The installer creates a `bin` directory inside it.
+Set `LUMEN_INSTALL` to change the install prefix. Both installers create a `bin` directory inside it.
 
 ```bash
 curl -fsSL https://lumenjs.org/install.sh | LUMEN_INSTALL="$HOME/tools/lumen" bash

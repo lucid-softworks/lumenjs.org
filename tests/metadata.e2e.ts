@@ -83,13 +83,13 @@ test("React hydrates the homepage and a guide without errors", async ({ page }) 
 
 test.describe("Windows visitors", () => {
   test.use({ userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" });
-  test("homepage switches to the Windows engine after hydration", async ({ page }) => {
+  test("homepage switches to the PowerShell installer after hydration", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("button", { name: "Windows" })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
-    await expect(page.locator("#install")).toContainText("standalone engine");
+    await expect(page.locator("#install")).toContainText("lumenjs.org/install.ps1");
     await page.getByRole("button", { name: "macOS & Linux" }).click();
     await expect(page.locator("#install pre")).toContainText("lumenjs.org/install.sh");
   });

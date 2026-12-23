@@ -123,23 +123,19 @@ export function Install() {
   useEffect(() => {
     setWindows(navigator.userAgent.includes("Windows"));
   }, []);
-  const script = "/install.sh";
+  const script = windows ? "/install.ps1" : "/install.sh";
   return (
     <section id="install" aria-label="Install Lumen" {...stylex.props(s.install)}>
       <div {...stylex.props(s.panel)}>
-        {windows ? (
-          <Snippet
-            key="win"
-            language="powershell"
-            code={".\\lumen-x86_64-pc-windows-msvc.exe file.js"}
-          />
-        ) : (
-          <Snippet
-            key="unix"
-            language="bash"
-            code={`curl -fsSL https://lumenjs.org${script} | bash`}
-          />
-        )}
+        <Snippet
+          key={script}
+          language={windows ? "powershell" : "bash"}
+          code={
+            windows
+              ? 'powershell -NoProfile -c "irm https://lumenjs.org/install.ps1 | iex"'
+              : "curl -fsSL https://lumenjs.org/install.sh | bash"
+          }
+        />
       </div>
       <div {...stylex.props(s.controls)}>
         <div {...stylex.props(s.platforms)}>
@@ -154,21 +150,14 @@ export function Install() {
             </button>
           ))}
         </div>
-        <a
-          {...stylex.props(s.link)}
-          href={
-            windows
-              ? "https://github.com/lucid-softworks/lumen/releases/download/nightly/lumen-x86_64-pc-windows-msvc.exe"
-              : script
-          }
-        >
-          {windows ? "Download engine (.exe)" : "View install script"} <ArrowUpRight size={14} />
+        <a {...stylex.props(s.link)} href={script}>
+          View install script <ArrowUpRight size={14} />
         </a>
       </div>
       {windows && (
         <p {...stylex.props(s.hint)}>
-          Windows x64 includes the standalone engine only. Run the command in PowerShell alongside
-          the downloaded engine and <code>file.js</code>.
+          On Windows x64, restart your terminal after installation and run{" "}
+          <code>lumen --version</code>.
         </p>
       )}
     </section>
