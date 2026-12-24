@@ -10,12 +10,16 @@ for (const width of [375, 820, 1440]) {
     const install = page.locator("#install");
     await expect(install).toBeInViewport();
     await expect(page.locator("dialog")).toHaveCount(0);
+    await install.getByText("macOS & Linux").click();
     await install.getByRole("button", { name: "Copy code" }).click();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
       "curl -fsSL https://lumenjs.org/install.sh | bash",
     );
-    await install.getByText("Windows").click();
-    await expect(install).toContainText("standalone engine");
+    await install.getByText("Windows", { exact: true }).click();
+    await install.getByRole("button", { name: "Copy code" }).click();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      'powershell -NoProfile -c "irm https://lumenjs.org/install.ps1 | iex"',
+    );
     await page.getByRole("button", { name: "Use dark theme" }).click();
     await page.reload();
     await expect(page.getByRole("button", { name: "Use light theme" })).toBeVisible();
@@ -27,11 +31,17 @@ for (const width of [375, 820, 1440]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   });
 }
-test("the hero links directly to the packaged Bash installer", async ({ page, request }) => {
-  await page.goto("/");
-  const link = page.getByRole("link", { name: "View install script" });
-  await expect(link).toHaveAttribute("href", "/install.sh");
-  const response = await request.get("/install.sh");
-  expect(response.status()).toBe(200);
-  expect(await response.text()).toBe(readFileSync("public/install.sh", "utf8"));
-});
+for (const [platform, script] of [
+  ["macOS & Linux", "install.sh"],
+  ["Windows", "install.ps1"],
+]) {
+  test("the hero links directly to " + script, async ({ page, request }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: platform, exact: true }).click();
+    const link = page.getByRole("link", { name: "View install script" });
+    await expect(link).toHaveAttribute("href", "/" + script);
+    const response = await request.get("/" + script);
+    expect(response.status()).toBe(200);
+    expect(await response.text()).toBe(readFileSync("public/" + script, "utf8"));
+  });
+}

@@ -20,9 +20,9 @@ Verify download instructions against the [runtime README](https://github.com/luc
 
 ## Installer
 
-Vite copies [the installer](public/install.sh) to the root of the production build. Serve `/install.sh` as a static file before any SPA fallback, preferably with `Content-Type: text/plain`. The hero always copies the production URL.
+Vite copies [Bash](public/install.sh) and [PowerShell](public/install.ps1) installers to the root of the production build. Serve `/install.sh` and `/install.ps1` as static files before any SPA fallback, preferably with `Content-Type: text/plain`. The hero always copies the production URL.
 
-When updating the installer, compare it with [Lumen's source](https://github.com/lucid-softworks/lumen/blob/main/scripts/install.sh). Keep the usage comment pointed at lumenjs.org. Run `bash -n public/install.sh` and the browser tests after rebuilding.
+When updating either installer, compare it with [Lumen's source](https://github.com/lucid-softworks/lumen/tree/main/scripts). Keep the usage comment pointed at lumenjs.org. Run `bash -n public/install.sh` and the browser tests after rebuilding.
 
 ## Cloudflare Pages
 
@@ -40,7 +40,7 @@ Connect the [GitHub repository](https://github.com/lucid-softworks/lumenjs.org) 
 
 The build command installs from the frozen lockfile, runs lint, formatting and unit tests, then compiles the site. GitHub Actions runs browser tests on pull requests. Add `lumenjs.org` as the Pages custom domain and point the proxied apex CNAME at the assigned Pages subdomain.
 
-Only static files are published. Pages consumes [the headers file](public/_headers) and [redirects file](public/_redirects) to serve the installer as plain text and redirect `/install` to `/install.sh`. No Workers, Pages Functions or GitHub deployment secrets are required.
+Only static files are published. Pages consumes [the headers file](public/_headers) and [redirects file](public/_redirects) to serve both installers as plain text and redirect `/install` to `/install.sh`. No Workers, Pages Functions or GitHub deployment secrets are required.
 
 ## Documentation
 

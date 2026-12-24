@@ -8,7 +8,13 @@ On macOS or Linux, run this command in your terminal to install the nightly runt
 curl -fsSL https://lumenjs.org/install.sh | bash
 ```
 
-Using Windows or installing to a custom directory? See [installation options](/docs/installation).
+On Windows x64, run this command in PowerShell.
+
+```powershell
+powershell -NoProfile -c "irm https://lumenjs.org/install.ps1 | iex"
+```
+
+Installing to a custom directory? See [installation options](/docs/installation).
 
 ## Run your first script
 
